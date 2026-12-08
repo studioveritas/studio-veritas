@@ -354,6 +354,18 @@ export function SiteIndex({ items, tags, cases, services, clients, news, private
           n.style.transform = (n.dataset.center ? 'translate(-50%,-50%) ' : '') + `translate3d(0,${d.toFixed(1)}px,0)`
         })
       }
+      // Work grid: each column drifts as one block (same offset for every tile in it), so tiles
+      // never slide into each other. Only on the 3-column desktop grid.
+      el.querySelectorAll('.svx-wg').forEach((g) => {
+        const cols = getComputedStyle(g).gridTemplateColumns.split(' ').length
+        const r = g.getBoundingClientRect()
+        const d = r.top + r.height / 2 - vh / 2
+        const on = cols === 3 && !reduced() && window.innerWidth > 900
+        g.querySelectorAll('.svx-tile').forEach((t, i) => {
+          const sp = on ? [0, -0.05, 0.025][i % 3] : 0
+          t.style.transform = sp ? `translate3d(0,${(d * sp).toFixed(1)}px,0)` : ''
+        })
+      })
       let a = ''
       el.querySelectorAll('[data-sec]').forEach((s) => { if (s.getBoundingClientRect().top < vh * 0.4) a = s.id })
       setActive(a)
@@ -380,7 +392,6 @@ export function SiteIndex({ items, tags, cases, services, clients, news, private
   const toggleTag = (t) => setFilters((f) => { const n = new Set(f); n.has(t) ? n.delete(t) : n.add(t); return n })
   const seeAll = (tag) => { setFilters(new Set([tag])); document.getElementById('work')?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' }) }
   const copy = async (t) => { try { await navigator.clipboard.writeText(t); setPop({ title: 'Copied', text: t }) } catch { setPop({ title: 'Email', text: t }) } }
-  const tileSpeed = (i) => [0, -0.07, 0.035][i % 3]
   const imgOf = (e) => e.currentTarget.querySelector('img') || e.currentTarget
 
   return (
@@ -494,11 +505,11 @@ export function SiteIndex({ items, tags, cases, services, clients, news, private
             </div>
           </div>
           {view === 'grid' ? (
-            <div className="svx-wg">
+            <div className="svx-wg" key="grid">
               {shown.map((w, i) => {
                 const has = !!caseBySlug[w.slug]
                 return (
-                  <button key={w.slug} className="svx-tile" disabled={!has} aria-disabled={!has} data-speed={tileSpeed(i)} onClick={(e) => openCase(w.slug, imgOf(e))}>
+                  <button key={w.slug} className="svx-tile" disabled={!has} aria-disabled={!has} onClick={(e) => openCase(w.slug, imgOf(e))}>
                     <div className="svx-im">
                       {w.src ? <img src={w.src} srcSet={w.srcSet || undefined} sizes="(max-width: 900px) 50vw, 300px" alt={`${w.client}: ${w.subheading}`} loading="lazy" /> : null}
                       {has && <div className="svx-tov"><b>{w.name}</b>{w.subheading}<br />Open case study →</div>}
@@ -509,7 +520,7 @@ export function SiteIndex({ items, tags, cases, services, clients, news, private
               })}
             </div>
           ) : (
-            <div className="svx-wl">
+            <div className="svx-wl" key="list">
               {shown.map((w, i) => {
                 const has = !!caseBySlug[w.slug]
                 return (

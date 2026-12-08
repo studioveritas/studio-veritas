@@ -20,6 +20,7 @@ import { STEPS } from './process'
 import { TEAM } from './team'
 import { PROCESS_ICON_SRC, ICON_SRC_BLACK } from './media'
 import { login } from '@/app/clients/actions'
+import { Arcade } from './site-index-arcade'
 import './site-index.css'
 
 const SECS = [
@@ -31,6 +32,7 @@ const SECS = [
   ['news', 'News + Insights'],
   ['client-login', 'Client login'],
   ['contact', 'Contact'],
+  ['arcade', 'Arcade'],
 ]
 const pad = (n) => String(n).padStart(2, '0')
 const isNight = () => typeof document !== 'undefined' && document.documentElement.classList.contains('sv-night')
@@ -294,7 +296,7 @@ export function SiteIndex({ items, tags, cases, services, clients, news, private
 
   const shown = items.filter((w) => !filters.size || w.tags.some((t) => filters.has(t)))
   const svcCount = services.reduce((a, s) => a + s.items.length, 0)
-  const counts = { principles: STEPS.length, services: svcCount, work: items.length, clients: clients.length, team: TEAM.length, news: news.length, 'client-login': 1, contact: 1 }
+  const counts = { principles: STEPS.length, services: svcCount, work: items.length, clients: clients.length, team: TEAM.length, news: news.length, 'client-login': 1, contact: 1, arcade: 3 }
   const heroText = HOME_COPY.join('\n\n')
 
   /* overlay routing: #work-<slug>, #news-<slug> */
@@ -593,6 +595,14 @@ export function SiteIndex({ items, tags, cases, services, clients, news, private
             </div>
             <p className="svx-fig">Fig. 9 — Roll over “work”. Something is hidden there. · <a href={LINKEDIN_URL}>LinkedIn ↗</a></p>
           </div>
+        </Sheet>
+
+        <Gap word="PLAY" speed=".3" />
+
+        {/* ───── §09 ARCADE (index only) ───── */}
+        <Sheet id="arcade" no={9} title="Arcade" sub="Truth brought to life, in three games. Shoot, jump, drive.">
+          <div className="svx-rule"><h3>Arcade (3)</h3><span className="svx-k">Keyboard or touch</span></div>
+          <Arcade />
         </Sheet>
 
         <footer className="svx-ft">

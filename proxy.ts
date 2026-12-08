@@ -12,6 +12,14 @@ import { PRIVATE_SLUGS } from '@/components/work-data'
 
 export function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl
+
+  // studio-veritas.com/index → the hidden one-page index (app/site-index). Done here because the
+  // host treats /index as the home page before next.config.js rewrites run.
+  if (pathname === '/index' || pathname === '/index/') {
+    const url = req.nextUrl.clone()
+    url.pathname = '/site-index'
+    return NextResponse.rewrite(url)
+  }
   const loggedIn = verifyToken(req.cookies.get(CLIENT_COOKIE)?.value)
 
   if (pathname === '/clients' || pathname.startsWith('/clients/')) {
@@ -40,5 +48,5 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/clients', '/clients/:path*', '/work/:slug/:file*'],
+  matcher: ['/index', '/clients', '/clients/:path*', '/work/:slug/:file*'],
 }

@@ -13,7 +13,7 @@ const CONTACT_PANELS = {
 }
 
 
-const TEAM = [
+export const TEAM = [
   {
     id: 'guillaume',
     name: 'Guillaume Furminger',

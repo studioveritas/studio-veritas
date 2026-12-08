@@ -74,7 +74,7 @@ function getTriangleGeometry(imgAspect) {
 // Static fallback (used for SEO/SR-only markup and the JSON-LD block, which
 // render before any image can load — a couple tenths of a percent of drift
 // there has no visible effect since that content isn't positionally laid out).
-const { steps: STEPS } = getTriangleGeometry(TRIANGLE_IMG_ASPECT_FALLBACK)
+export const { steps: STEPS } = getTriangleGeometry(TRIANGLE_IMG_ASPECT_FALLBACK)
 
 function Wordmark({ max = 10 }) {
   return (

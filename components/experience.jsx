@@ -20,7 +20,7 @@ const CONTACT_PANELS = {
 }
 
 // The centre copy on the home page (typed in on load).
-const HOME_COPY = [
+export const HOME_COPY = [
   'Studio Veritas is a small team of big agency talent.\nNo layers, no waste. Just sharp strategy and big ideas.',
   'We find the truth in products, brands, categories and cultures.\nThen we find the tension between them. That’s where the strategy\nstarts, and where big ideas are born.',
   'We build everything on the best idea:\nidentity, product, spaces, activation, campaigns.',

@@ -1,4 +1,6 @@
 // /index — the hidden one-page index of the whole site (stripe.dev-style, parallax).
+// Lives in app/site-index/ and is served at /index by a rewrite in next.config.js: a folder
+// named "index" would be built as index.html and replace the home page.
 //
 // HIDDEN: not in the menu, the sitemap or /llms.txt, and marked noindex. Reach it by typing
 // studio-veritas.com/index. It has no copy of its own: every word and photo comes from the

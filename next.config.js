@@ -12,7 +12,13 @@ const nextConfig = {
       { source: '/experience', destination: '/work', permanent: true },
       { source: '/experience/:slug', destination: '/work/:slug', permanent: true },
       { source: '/process', destination: '/principles', permanent: true },
+      // The page itself lives at /site-index (a folder named "index" would replace the home page).
+      { source: '/site-index', destination: '/index', permanent: true },
     ]
+  },
+  // studio-veritas.com/index → the hidden one-page index (app/site-index/page.tsx).
+  async rewrites() {
+    return [{ source: '/index', destination: '/site-index' }]
   },
 }
 

@@ -21,6 +21,7 @@ import { TEAM } from './team'
 import { PROCESS_ICON_SRC, ICON_SRC_BLACK } from './media'
 import { login } from '@/app/clients/actions'
 import { Arcade } from './site-index-arcade'
+import { OnRotation } from './on-rotation'
 import './site-index.css'
 
 const SECS = [
@@ -282,7 +283,9 @@ function Overlay({ open, onClose, onStep, from }) {
 }
 
 /* ───────────── the page ───────────── */
-export function SiteIndex({ items, tags, cases, services, clients, news, privateCount }) {
+export function SiteIndex({ items, tags, cases, services, clients, news, privateCount, rotation = null }) {
+  // §10 On rotation shows only while the player is switched on (components/on-rotation-data.js)
+  const secs = rotation ? [...SECS, ['on-rotation', 'On rotation']] : SECS
   const root = useRef(null)
   const [filters, setFilters] = useState(() => new Set())
   const [view, setView] = useState('grid')
@@ -296,7 +299,7 @@ export function SiteIndex({ items, tags, cases, services, clients, news, private
 
   const shown = items.filter((w) => !filters.size || w.tags.some((t) => filters.has(t)))
   const svcCount = services.reduce((a, s) => a + s.items.length, 0)
-  const counts = { principles: STEPS.length, services: svcCount, work: items.length, clients: clients.length, team: TEAM.length, news: news.length, 'client-login': 1, contact: 1, arcade: 3 }
+  const counts = { principles: STEPS.length, services: svcCount, work: items.length, clients: clients.length, team: TEAM.length, news: news.length, 'client-login': 1, contact: 1, arcade: 3, 'on-rotation': rotation?.tracks?.length || 0 }
   const heroText = HOME_COPY.join('\n\n')
 
   /* overlay routing: #work-<slug>, #news-<slug> */
@@ -402,7 +405,7 @@ export function SiteIndex({ items, tags, cases, services, clients, news, private
         <div className="svx-prog" aria-hidden="true" />
 
         <nav className="svx-rail" aria-label="Sections">
-          {SECS.map(([id, l], i) => (
+          {secs.map(([id, l], i) => (
             <a key={id} href={`#${id}`} className={active === id ? 'on' : ''}><span>{l}</span><b>{pad(i + 1)}</b></a>
           ))}
         </nav>
@@ -425,7 +428,7 @@ export function SiteIndex({ items, tags, cases, services, clients, news, private
             <h1>Everything we do, on one page.</h1>
             <p>Insight, strategy, platform, ideas and concepts. A small team of big agency talent, laid out as an index. Scroll it, or jump.</p>
             <ol className="svx-toc">
-              {SECS.map(([id, l], i) => (
+              {secs.map(([id, l], i) => (
                 <li key={id}><a href={`#${id}`}><em>§{pad(i + 1)}</em><b>{l}</b><em>({counts[id]})</em></a></li>
               ))}
             </ol>
@@ -605,9 +608,22 @@ export function SiteIndex({ items, tags, cases, services, clients, news, private
           <Arcade />
         </Sheet>
 
+        {rotation && (
+          <>
+            <Gap word="SPIN" speed=".3" />
+
+            {/* ───── §10 ON ROTATION (index only for now) ───── */}
+            <Sheet id="on-rotation" no={10} title="On rotation" sub="What the studio has on repeat. Five tracks, made for the studio.">
+              <div className="svx-rule"><h3>On rotation ({rotation.tracks.length})</h3><span className="svx-k">Press play. Sound on.</span></div>
+              <OnRotation variant="inline" source={rotation.source} tracks={rotation.tracks} playlist={rotation.playlist} />
+              <p className="svx-fig">Fig. 11 — A record at 33⅓. Original music, made for the studio: no samples, no royalties.</p>
+            </Sheet>
+          </>
+        )}
+
         <footer className="svx-ft">
           <div><p className="svx-k">studio-veritas.com / index</p><p>Truth brought to life.</p></div>
-          <div><h4>Index</h4>{SECS.map(([id, l]) => <a key={id} href={`#${id}`}>{l}</a>)}</div>
+          <div><h4>Index</h4>{secs.map(([id, l]) => <a key={id} href={`#${id}`}>{l}</a>)}</div>
           <div><h4>The full site</h4><a href="/">Home</a><a href="/work">Work</a><a href="/services">Services</a><a href="/principles">Principles</a><a href="/team">Team</a><a href="/news">News + Insights</a><a href="/contact">Contact</a></div>
           <div><h4>Elsewhere</h4><a href={LINKEDIN_URL}>LinkedIn ↗</a><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><p className="svx-k">© {new Date().getFullYear()} Studio Veritas</p></div>
         </footer>

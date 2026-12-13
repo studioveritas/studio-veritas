@@ -211,7 +211,9 @@ const Bars = ({ on }) => (
 
 /* ───────────────────────── the player ───────────────────────── */
 
-export function OnRotation({ source = 'files', tracks = [], playlist = null }) {
+// variant 'chip':   the sleeve top left that opens a pop-out (made for the home page; not live yet)
+// variant 'inline': the player laid out in the page, as §10 on /index
+export function OnRotation({ source = 'files', tracks = [], playlist = null, variant = 'chip' }) {
   const reduce = useReducedMotion()
   const spotifyMount = useRef(null)
   const files = useFilesEngine(tracks, source === 'files')
@@ -252,8 +254,16 @@ export function OnRotation({ source = 'files', tracks = [], playlist = null }) {
     } catch {}
   })
 
-  // Leaving the home page stops the music (the player only lives here).
+  // Leaving the page stops the music (the player only lives here).
   useEffect(() => () => { try { navigator.mediaSession.metadata = null } catch {} }, [])
+
+  // Other sound on the page (an arcade game opening) asks the music to step aside.
+  const pauseRef = useRef(p.pause); pauseRef.current = p.pause
+  useEffect(() => {
+    const stop = () => pauseRef.current()
+    window.addEventListener('sv:pause-music', stop)
+    return () => window.removeEventListener('sv:pause-music', stop)
+  }, [])
 
   const act = (fn) => () => { haptic(); fn() }
   const onKey = (e) => {
@@ -263,6 +273,127 @@ export function OnRotation({ source = 'files', tracks = [], playlist = null }) {
   if (!t) return null
   const pct = p.dur ? Math.min(100, (p.time / p.dur) * 100) : 0
   const spinning = p.playing && !reduce
+
+  const deck = (size) => (
+    <div className="sv-rot-deck">
+      <button type="button" className="sv-rot-platter" onClick={act(p.toggle)} aria-label={p.playing ? 'Pause' : `Play ${t.title}`} tabIndex={-1}>
+        <Record art={t.art} playing={spinning} size={size} />
+      </button>
+      <svg className="sv-rot-arm" data-on={p.playing ? '1' : '0'} viewBox="0 0 60 150" aria-hidden="true">
+        <circle cx="44" cy="14" r="11" className="sv-rot-arm-base" />
+        <circle cx="44" cy="14" r="4" className="sv-rot-arm-pin" />
+        <path d="M44 14 L44 104 L28 128" className="sv-rot-arm-rod" />
+        <rect x="20" y="124" width="14" height="20" rx="2" transform="rotate(32 27 134)" className="sv-rot-arm-head" />
+      </svg>
+    </div>
+  )
+
+  const now = (
+    <div className="sv-rot-now">
+      <h3 className="sv-rot-title"><span className="sv-rot-sr">{t.title}</span><Typed text={t.title} reduce={reduce} /></h3>
+      <p className="sv-rot-artist">{t.artist}</p>
+    </div>
+  )
+
+  const progress = (
+    <div
+      className="sv-rot-progress"
+      role={p.canSeek ? 'slider' : 'progressbar'}
+      tabIndex={p.canSeek ? 0 : -1}
+      aria-label="Position in the track"
+      aria-valuemin={0}
+      aria-valuemax={Math.round(p.dur) || 0}
+      aria-valuenow={Math.round(p.time)}
+      aria-valuetext={`${fmt(p.time)} of ${fmt(p.dur)}`}
+      onPointerDown={(e) => {
+        if (!p.canSeek || !p.dur) return
+        const r = e.currentTarget.getBoundingClientRect()
+        p.seek(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)))
+      }}
+      onKeyDown={(e) => {
+        if (!p.canSeek || !p.dur) return
+        if (e.key === 'ArrowRight') { e.preventDefault(); p.seek(Math.min(1, (p.time + 5) / p.dur)) }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); p.seek(Math.max(0, (p.time - 5) / p.dur)) }
+      }}
+    >
+      <span className="sv-rot-rail"><span style={{ width: `${pct}%` }} /></span>
+      <span className="sv-rot-times"><span>{fmt(p.time)}</span><span>{p.dur ? `−${fmt(p.dur - p.time)}` : ''}</span></span>
+    </div>
+  )
+
+  const ctrl = (
+    <div className="sv-rot-ctrl">
+      <span className="sv-rot-spacer" aria-hidden="true" />
+      <button type="button" className="sv-rot-ib" onClick={act(p.prev)} aria-label="Previous track">{Icon.prev}</button>
+      <button type="button" className="sv-rot-play" onClick={act(p.toggle)} aria-label={p.playing ? 'Pause' : 'Play'} data-loading={p.loading && p.playing ? '1' : '0'}>
+        {p.playing ? Icon.pause : Icon.play}
+      </button>
+      <button type="button" className="sv-rot-ib" onClick={act(p.next)} aria-label="Next track">{Icon.next}</button>
+      <button
+        type="button"
+        className="sv-rot-ib sv-rot-mute"
+        onClick={act(p.toggleMute)}
+        aria-label={p.canMute ? (p.muted ? 'Unmute' : 'Mute') : (p.playing ? 'Mute (pauses Spotify)' : 'Unmute (plays Spotify)')}
+        aria-pressed={p.canMute ? p.muted : !p.playing && !!p.played}
+      >
+        {Icon.sound(p.canMute ? p.muted : (!p.playing && !!p.played))}
+      </button>
+    </div>
+  )
+
+  const spotifyBlock = source === 'spotify' && (
+    <div className="sv-rot-spotify">
+      <div ref={spotifyMount} className="sv-rot-spotify-mount" data-started={p.started ? '1' : '0'} />
+      {!p.started && <p className="sv-rot-note">Plays through Spotify. Press play to load it. Not signed in to Spotify? You’ll hear 30-second previews.</p>}
+      {p.failed && <p className="sv-rot-note" role="alert">Spotify didn’t load. Try the links below.</p>}
+    </div>
+  )
+
+  const list = (
+    <ol className="sv-rot-list" aria-label="The five">
+      {tracks.map((x, i) => (
+        <li key={`${x.title}-${i}`}>
+          <button type="button" className="sv-rot-item" aria-current={i === p.index ? 'true' : undefined} onClick={act(() => (i === p.index ? p.toggle() : p.select(i)))}>
+            <span className="sv-rot-n">{pad(i + 1)}</span>
+            <span className="sv-rot-thumb">{x.art && <img src={x.art} alt="" loading="lazy" draggable={false} />}</span>
+            <span className="sv-rot-meta"><b>{x.title}</b><span>{x.artist}</span></span>
+            {i === p.index && p.playing ? <Bars on={!reduce} /> : <span className="sv-rot-d">{x.duration ? fmt(x.duration) : ''}</span>}
+          </button>
+        </li>
+      ))}
+    </ol>
+  )
+
+  const follow = (playlist || t.spotify) && (
+    <a className="sv-rot-follow" href={playlist || t.spotify} target="_blank" rel="noopener noreferrer">
+      {playlist ? 'Follow the playlist on Spotify' : 'Open on Spotify'} <span aria-hidden="true">↗</span>
+    </a>
+  )
+
+  const live = <p className="sv-rot-sr" aria-live="polite">{p.playing ? `Now playing: ${t.title} by ${t.artist}` : ''}</p>
+
+  if (variant === 'inline') {
+    return (
+      <div className="sv-rot sv-rot-inline" data-playing={p.playing ? '1' : '0'} role="region" aria-label="On rotation: music player">
+        <style>{CSS}</style>
+        {live}
+        <div className="sv-rot-a">
+          <div className="sv-rot-plinth">
+            <span className="sv-rot-count">{pad(p.index + 1)} / {pad(tracks.length)}</span>
+            {deck(300)}
+          </div>
+        </div>
+        <div className="sv-rot-b">
+          {now}
+          {progress}
+          {ctrl}
+          {spotifyBlock}
+          {list}
+          {follow}
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="sv-rot" data-sv-intro-step="2" data-open={open ? '1' : '0'} data-playing={p.playing ? '1' : '0'}>
@@ -289,7 +420,7 @@ export function OnRotation({ source = 'files', tracks = [], playlist = null }) {
         <Bars on={p.playing && !reduce} />
       </button>
 
-      <p className="sv-rot-sr" aria-live="polite">{p.playing ? `Now playing: ${t.title} by ${t.artist}` : ''}</p>
+      {live}
 
       <AnimatePresence>
         {open && (
@@ -310,92 +441,13 @@ export function OnRotation({ source = 'files', tracks = [], playlist = null }) {
               <span className="sv-rot-count">{pad(p.index + 1)} / {pad(tracks.length)}</span>
               <button type="button" className="sv-rot-x" onClick={() => close()} aria-label="Put the player away (the music keeps playing)">{Icon.close}</button>
             </header>
-
-            <div className="sv-rot-deck">
-              <button type="button" className="sv-rot-platter" onClick={act(p.toggle)} aria-label={p.playing ? 'Pause' : `Play ${t.title}`} tabIndex={-1}>
-                <Record art={t.art} playing={spinning} size={180} />
-              </button>
-              <svg className="sv-rot-arm" data-on={p.playing ? '1' : '0'} viewBox="0 0 60 150" aria-hidden="true">
-                <circle cx="44" cy="14" r="11" className="sv-rot-arm-base" />
-                <circle cx="44" cy="14" r="4" className="sv-rot-arm-pin" />
-                <path d="M44 14 L44 104 L28 128" className="sv-rot-arm-rod" />
-                <rect x="20" y="124" width="14" height="20" rx="2" transform="rotate(32 27 134)" className="sv-rot-arm-head" />
-              </svg>
-            </div>
-
-            <div className="sv-rot-now">
-              <h2 className="sv-rot-title"><span className="sv-rot-sr">{t.title}</span><Typed text={t.title} reduce={reduce} /></h2>
-              <p className="sv-rot-artist">{t.artist}</p>
-            </div>
-
-            <div
-              className="sv-rot-progress"
-              role={p.canSeek ? 'slider' : 'progressbar'}
-              tabIndex={p.canSeek ? 0 : -1}
-              aria-label="Position in the track"
-              aria-valuemin={0}
-              aria-valuemax={Math.round(p.dur) || 0}
-              aria-valuenow={Math.round(p.time)}
-              aria-valuetext={`${fmt(p.time)} of ${fmt(p.dur)}`}
-              onPointerDown={(e) => {
-                if (!p.canSeek || !p.dur) return
-                const r = e.currentTarget.getBoundingClientRect()
-                p.seek(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)))
-              }}
-              onKeyDown={(e) => {
-                if (!p.canSeek || !p.dur) return
-                if (e.key === 'ArrowRight') { e.preventDefault(); p.seek(Math.min(1, (p.time + 5) / p.dur)) }
-                if (e.key === 'ArrowLeft') { e.preventDefault(); p.seek(Math.max(0, (p.time - 5) / p.dur)) }
-              }}
-            >
-              <span className="sv-rot-rail"><span style={{ width: `${pct}%` }} /></span>
-              <span className="sv-rot-times"><span>{fmt(p.time)}</span><span>{p.dur ? `−${fmt(p.dur - p.time)}` : ''}</span></span>
-            </div>
-
-            <div className="sv-rot-ctrl">
-              <span className="sv-rot-spacer" aria-hidden="true" />
-              <button type="button" className="sv-rot-ib" onClick={act(p.prev)} aria-label="Previous track">{Icon.prev}</button>
-              <button type="button" className="sv-rot-play" onClick={act(p.toggle)} aria-label={p.playing ? 'Pause' : 'Play'} data-loading={p.loading && p.playing ? '1' : '0'}>
-                {p.playing ? Icon.pause : Icon.play}
-              </button>
-              <button type="button" className="sv-rot-ib" onClick={act(p.next)} aria-label="Next track">{Icon.next}</button>
-              <button
-                type="button"
-                className="sv-rot-ib sv-rot-mute"
-                onClick={act(p.toggleMute)}
-                aria-label={p.canMute ? (p.muted ? 'Unmute' : 'Mute') : (p.playing ? 'Mute (pauses Spotify)' : 'Unmute (plays Spotify)')}
-                aria-pressed={p.canMute ? p.muted : !p.playing && !!p.played}
-              >
-                {Icon.sound(p.canMute ? p.muted : (!p.playing && !!p.played))}
-              </button>
-            </div>
-
-            {source === 'spotify' && (
-              <div className="sv-rot-spotify">
-                <div ref={spotifyMount} className="sv-rot-spotify-mount" data-started={p.started ? '1' : '0'} />
-                {!p.started && <p className="sv-rot-note">Plays through Spotify. Press play to load it. Not signed in to Spotify? You’ll hear 30-second previews.</p>}
-                {p.failed && <p className="sv-rot-note" role="alert">Spotify didn’t load. Try the links below.</p>}
-              </div>
-            )}
-
-            <ol className="sv-rot-list" aria-label="The five">
-              {tracks.map((x, i) => (
-                <li key={`${x.title}-${i}`}>
-                  <button type="button" className="sv-rot-item" aria-current={i === p.index ? 'true' : undefined} onClick={act(() => (i === p.index ? p.toggle() : p.select(i)))}>
-                    <span className="sv-rot-n">{pad(i + 1)}</span>
-                    <span className="sv-rot-thumb">{x.art && <img src={x.art} alt="" loading="lazy" draggable={false} />}</span>
-                    <span className="sv-rot-meta"><b>{x.title}</b><span>{x.artist}</span></span>
-                    {i === p.index && p.playing ? <Bars on={!reduce} /> : <span className="sv-rot-d">{x.duration ? fmt(x.duration) : ''}</span>}
-                  </button>
-                </li>
-              ))}
-            </ol>
-
-            {(playlist || t.spotify) && (
-              <a className="sv-rot-follow" href={playlist || t.spotify} target="_blank" rel="noopener noreferrer">
-                {playlist ? 'Follow the playlist on Spotify' : 'Open on Spotify'} <span aria-hidden="true">↗</span>
-              </a>
-            )}
+            {deck(180)}
+            {now}
+            {progress}
+            {ctrl}
+            {spotifyBlock}
+            {list}
+            {follow}
           </motion.section>
         )}
       </AnimatePresence>
@@ -562,6 +614,38 @@ const CSS = `
     .sv-rot-disc { animation: none; }
     .sv-rot-arm, .sv-rot-mini .sv-rot-record { transition: none; }
     .sv-rot-bars i { animation: none !important; height: 70%; }
+  }
+
+  /* ── inline: §10 on /index. Ink and paper follow the index sheet (.svx tokens), in day and night.
+     Rules are prefixed with .sv-rot-inline so the index's own button reset doesn't win. ── */
+  .sv-rot-inline { position: static; --sv-on-pop: 11 11 14; --on: var(--x-ink, #0b0b0e); --ink: var(--x-paper2, #f2f2ef); color: var(--x-ink, #0b0b0e);
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+  html.sv-night .sv-rot-inline { --sv-on-pop: 241 241 241; }
+  /* at night the record would vanish into the dark plinth: a faint rim of light, like a lamp on vinyl */
+  html.sv-night .sv-rot-inline .sv-rot-disc { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22), 0 0 0 1px rgb(255 255 255 / .06), 0 18px 50px -18px rgb(0 0 0 / .9);
+    background: radial-gradient(circle, transparent 0 31%, rgb(255 255 255 / .08) 31.5% 32%, transparent 32.5%), repeating-radial-gradient(circle, #111 0 1.2px, #1e1e1e 1.2px 2.1px), #111; }
+  .sv-rot-inline .sv-rot-plinth { position: relative; aspect-ratio: 1 / 1; display: grid; place-items: center; border: 1px solid var(--x-line, rgba(11,11,30,.14)); border-radius: 6px; background: var(--x-paper2, #f2f2ef); }
+  .sv-rot-inline .sv-rot-plinth .sv-rot-count { position: absolute; left: 14px; top: 12px; }
+  .sv-rot-inline .sv-rot-deck { width: 100%; padding: 0; }
+  .sv-rot-inline .sv-rot-record { --d: min(300px, 72%) !important; width: min(300px, 72%); height: auto; aspect-ratio: 1 / 1; }
+  .sv-rot-inline .sv-rot-platter { width: 100%; display: grid; place-items: center; background: none; border: 0; }
+  .sv-rot-inline .sv-rot-arm { top: 6%; right: 7%; width: 18%; height: auto; aspect-ratio: 52 / 130; }
+  .sv-rot-inline .sv-rot-now { margin-top: 0; }
+  .sv-rot-inline .sv-rot-title { font-family: 'IBM Plex Mono', monospace; font-size: 20px; }
+  .sv-rot-inline .sv-rot-play { background: var(--on); color: var(--ink); border: 1px solid rgb(var(--sv-on-pop) / .35); width: 56px; height: 56px; padding: 0 0 0 2px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+  .sv-rot-inline[data-playing='1'] .sv-rot-play { padding: 0; }
+  .sv-rot-inline .sv-rot-play:hover, .sv-rot-inline .sv-rot-play:focus-visible { background: ${BLUE}; border-color: ${BLUE}; color: #fff; }
+  .sv-rot-inline .sv-rot-ib { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
+  .sv-rot-inline .sv-rot-ib:hover, .sv-rot-inline .sv-rot-ib:focus-visible, .sv-rot-inline .sv-rot-ib[aria-pressed='true'] { color: ${BLUE}; }
+  .sv-rot-inline .sv-rot-ctrl { justify-items: center; }
+  .sv-rot-inline .sv-rot-item { width: 100%; display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 6px; text-align: left; }
+  .sv-rot-inline .sv-rot-item:hover, .sv-rot-inline .sv-rot-item:focus-visible { background: rgb(var(--sv-on-pop) / .06); }
+  .sv-rot-inline .sv-rot-thumb { width: 40px; height: 40px; }
+  .sv-rot-inline .sv-rot-meta b { font-size: 13px; }
+  .sv-rot-inline .sv-rot-list { border-top-color: var(--x-line, rgba(11,11,30,.14)); }
+  @media (max-width: 899px) {
+    .sv-rot-inline { grid-template-columns: minmax(0, 1fr); }
+    .sv-rot-inline .sv-rot-plinth { max-width: 440px; width: 100%; margin: 0 auto; }
   }
 `
 

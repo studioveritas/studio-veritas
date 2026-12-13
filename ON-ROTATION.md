@@ -1,6 +1,12 @@
 # On rotation
 
-The record player on the home page holds the five tracks the studio has on repeat.
+The record player holds the five tracks the studio has on repeat.
+
+**Where it is now:** §10 *On rotation* on the hidden one-page index (`/index`), laid out in the page: a large record on its plinth, the controls and the five tracks. Opening an arcade game (§09) pauses the music.
+
+**Not on the home page yet.** The home-page version (a small sleeve top left that opens a pop-out) is built and tested: `<OnRotation variant="chip" … />`. To switch it on, add it to `app/page.tsx` as on the `preview/on-rotation` branch.
+
+The rest of this guide describes both versions.
 
 **Closed:** a small record sleeve top left, mirroring the clock and day/night toggle on the right. While music plays, the record slides out of the sleeve and spins. A visitor can put the player away and keep listening.
 
@@ -26,7 +32,7 @@ Either way works:
 - **In the code:** set `enabled: false` in `components/on-rotation-data.js` and publish.
 - **Without touching code:** in Vercel, go to the project, then **Settings → Environment Variables**. Add `ON_ROTATION_ENABLED` = `false`, then redeploy. To bring the player back, delete the variable and redeploy.
 
-When it's off, nothing of the player loads on the home page.
+When it's off, §10 disappears from /index (and from its contents list), and nothing of the player loads.
 
 ---
 

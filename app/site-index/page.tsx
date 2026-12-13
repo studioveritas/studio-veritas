@@ -10,6 +10,7 @@
 //   clients               components/clients-data.js
 //   news                  components/news-data.js
 //   home copy, principles, team, For companies / agencies   imported in components/site-index.jsx
+//   §10 On rotation        components/on-rotation-data.js (via lib/on-rotation.js; hidden when switched off)
 // Private (client-only) case studies never reach this page.
 
 import { SiteIndex } from '@/components/site-index'
@@ -18,6 +19,7 @@ import { CASE_STUDIES, PRIVATE_SLUGS } from '@/components/work-data'
 import { SERVICE_AREAS } from '@/components/services-data'
 import { CLIENTS } from '@/components/clients-data'
 import { NEWS } from '@/components/news-data'
+import { rotationTracks } from '@/lib/on-rotation'
 
 export const metadata = {
   title: 'Index — Studio Veritas',
@@ -26,7 +28,11 @@ export const metadata = {
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 }
 
-export default function IndexPage() {
+// rebuilt at most once an hour, so a Spotify playlist behind §10 On rotation stays current
+export const revalidate = 3600
+
+export default async function IndexPage() {
+  const rotation = await rotationTracks()
   const { items, tags } = workView('public')
   const cases = CASE_STUDIES.map((w: { slug: string }) => {
     const v = caseStudyView(w.slug, 'public')
@@ -70,6 +76,7 @@ export default function IndexPage() {
       clients={CLIENTS}
       news={news}
       privateCount={PRIVATE_SLUGS.length}
+      rotation={rotation}
     />
   )
 }

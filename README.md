@@ -4,6 +4,10 @@
 
 See [CASE-STUDIES.md](CASE-STUDIES.md): a template in `components/work-data.js` plus two photos in `public/work/<slug>/`.
 
+## On rotation (the record player on the home page)
+
+See [ON-ROTATION.md](ON-ROTATION.md): the five tracks, switching it off, and the Spotify option.
+
 ## What's here
 
 A complete Next.js 16 (App Router) project. `components/experience.jsx`

@@ -69,6 +69,7 @@ export function Arcade() {
   // while playing: lock the page, focus the game, ESC on the page itself closes
   useEffect(() => {
     if (!game) return
+    window.dispatchEvent(new Event('sv:pause-music')) // the On rotation record steps aside for the game's own soundtrack
     const html = document.documentElement
     const prev = [document.body.style.overflow, html.style.overflow]
     document.body.style.overflow = 'hidden'; html.style.overflow = 'hidden'

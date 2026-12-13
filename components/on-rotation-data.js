@@ -22,12 +22,13 @@ export const ON_ROTATION = {
 
   // The five. title and artist are required; art is a square sleeve (600 × 600 JPEG is plenty).
   // audio: the file to play (source 'files'). spotify: the track's share link (source 'spotify').
-  // TEST TRACKS: made for testing, royalty-free. Replace before this goes live.
+  // duration (seconds) is optional: shown in the list before a track has loaded.
+  // These five were made for the studio (Dec 2026): original, made with code, no samples, no royalties.
   tracks: [
-    { title: 'Night Shift', artist: 'Veritas Sound System (test)', art: '/labs/rotation/rotation-01.jpg', audio: '/labs/rotation/rotation-01.m4a' },
-    { title: 'Slow Walk', artist: 'Veritas Sound System (test)', art: '/labs/rotation/rotation-02.jpg', audio: '/labs/rotation/rotation-02.m4a' },
-    { title: 'Above the Clouds', artist: 'Veritas Sound System (test)', art: '/labs/rotation/rotation-03.jpg', audio: '/labs/rotation/rotation-03.m4a' },
-    { title: 'Neon Grid', artist: 'Veritas Sound System (test)', art: '/labs/rotation/rotation-04.jpg', audio: '/labs/rotation/rotation-04.m4a' },
-    { title: 'Pulse', artist: 'Veritas Sound System (test)', art: '/labs/rotation/rotation-05.jpg', audio: '/labs/rotation/rotation-05.m4a' },
+    { title: 'First Light', artist: 'Studio Veritas', art: '/rotation/track-01.jpg', audio: '/rotation/track-01.m4a', duration: 58 },
+    { title: 'Signal', artist: 'Studio Veritas', art: '/rotation/track-02.jpg', audio: '/rotation/track-02.m4a', duration: 57 },
+    { title: 'The Long Way', artist: 'Studio Veritas', art: '/rotation/track-03.jpg', audio: '/rotation/track-03.m4a', duration: 58 },
+    { title: 'Truth Serum', artist: 'Studio Veritas', art: '/rotation/track-04.jpg', audio: '/rotation/track-04.m4a', duration: 60 },
+    { title: 'Quiet Hours', artist: 'Studio Veritas', art: '/rotation/track-05.jpg', audio: '/rotation/track-05.m4a', duration: 56 },
   ],
 }

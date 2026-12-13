@@ -82,6 +82,12 @@ This only reads a public playlist. No one signs in, and there are no tokens to r
 
 ---
 
-## Test page
+## The current five
 
-The preview uses five test tracks in `public/labs/rotation/`. Replace them, or delete that folder once real tracks are listed.
+*First Light*, *Signal*, *The Long Way*, *Truth Serum* and *Quiet Hours* were made for the studio in December 2026. They take their mood from Bonobo's *Distance in Static* (2026), but they're original: every sound was generated with code, with new melodies and chords and no samples, recordings or vocals. No one is owed royalties, and no licence is needed to play them.
+
+They aren't credited to Bonobo and must not be described as "in the style of" or "for fans of" him anywhere on the site.
+
+Music made by a computer may not be protected by copyright, so others could reuse these tracks. Commission a producer if the studio needs to own its music outright.
+
+The code that made them is in `tools/on-rotation/` (not part of the website), so the tracks can be made again or changed.

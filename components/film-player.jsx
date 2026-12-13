@@ -25,6 +25,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { SPRING } from './motion'
 
 const MONO = "'IBM Plex Mono', monospace"
 const CURSOR = 'url("/sv-cursor.png") 16 1, auto' // the site's eye-triangle cursor
@@ -416,7 +417,7 @@ export function FilmPlayer({ films, index, onIndex, onClose, accent = SV_BLUE, r
         initial={reduce ? false : { opacity: 0, scale: 0.92, y: 24 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
-        transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 24 }}
+        transition={reduce ? { duration: 0 } : SPRING} // the house spring: no overshoot (components/motion.js)
       >
         <header className="sv-fp-top">
           <div className="sv-fp-titles">

@@ -71,6 +71,9 @@
 //   masterPortrait: '/work/<slug>/portrait.jpg'  master image on phones held upright (default: the tile portrait)
 //   positioning: '“…”'             optional: the platform line, in its own pop-out after Truth
 //   resultStat: { value: '1.9M → 3.8M', label: '…' }  optional headline figure in The Results
+//   films: [{ title: 'The Climb', src: 'https://…/the-climb.m3u8', poster: '/work/<slug>/film-1.jpg', duration: '9:42' }]
+//                                  short films: a "Watch the films" button, a The Films pop-out and the
+//                                  pop-out player. Host films on Mux / Cloudflare Stream, not in this repo (CASE-STUDIES.md → Films)
 //   askPrompts: ['What was the truth behind Ketel One?', 'A second question']
 //                                  questions Ask Veritas suggests on the page
 // ─────────────────────────────────────────────────────────────────────────────

@@ -3,7 +3,7 @@ import sys, os, subprocess
 import numpy as np
 from engine import *
 
-OUT = sys.argv[1]
+OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp'
 os.makedirs(OUT, exist_ok=True)
 only = sys.argv[2:]  # optional: render just these numbers
 
@@ -28,16 +28,24 @@ def save(name, mix):
     _wav(wav, mix * 0.5)
     I, _ = _measure(wav)
     g = 0.5 * 10 ** ((-14 - I) / 20)
-    ceiling = -2.0
-    for attempt in range(8):
+    # Loudness first, at a fixed limiter ceiling; the ceiling only ever tightens. A final safety trim
+    # guarantees true peaks under -1 dB even if the loop runs out.
+    ceiling = -1.8
+    for attempt in range(10):
         st = true_peak_limit(mix * g, ceiling)
         _wav(wav, st)
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-c:a', 'aac', '-b:a', '192k',
                         '-movflags', '+faststart', out], check=True)
         I2, P2 = _measure(out)
         if P2 <= -1.0 and abs(I2 + 14) <= 0.3: break
-        if P2 > -1.0: ceiling -= (P2 + 1.0) + 0.2   # peaks: tighten the limiter
-        g *= 10 ** ((-14 - I2) / 20)                 # loudness: nudge back to -14
+        if P2 > -1.0: ceiling -= (P2 + 1.0) + 0.25
+        g *= 10 ** ((-14 - I2) / 20)
+    if P2 > -1.0:
+        trim = 10 ** (-(P2 + 1.15) / 20)
+        _wav(wav, st * trim)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-c:a', 'aac', '-b:a', '192k',
+                        '-movflags', '+faststart', out], check=True)
+        I2, P2 = _measure(out)
     print(f'{name} ok {round(len(mix) / SR, 1)}s  {I2} LUFS  true peak {P2} dB')
 
 
@@ -198,6 +206,7 @@ def quiet_hours():
 
 
 SONGS = [('track-01', first_light), ('track-02', signal), ('track-03', the_long_way), ('track-04', truth_serum), ('track-05', quiet_hours)]
-for i, (name, fn) in enumerate(SONGS, 1):
-    if only and str(i) not in only: continue
-    save(name, fn())
+if __name__ == '__main__':
+    for i, (name, fn) in enumerate(SONGS, 1):
+        if only and str(i) not in only: continue
+        save(name, fn())

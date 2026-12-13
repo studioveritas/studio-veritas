@@ -84,10 +84,23 @@ This only reads a public playlist. No one signs in, and there are no tokens to r
 
 ## The current five
 
-*First Light*, *Signal*, *The Long Way*, *Truth Serum* and *Quiet Hours* were made for the studio in December 2026. They take their mood from Bonobo's *Distance in Static* (2026), but they're original: every sound was generated with code, with new melodies and chords and no samples, recordings or vocals. No one is owed royalties, and no licence is needed to play them.
+The current five were made for the studio in December 2026 (second version, about 90 seconds each):
 
-They aren't credited to Bonobo and must not be described as "in the style of" or "for fans of" him anywhere on the site.
+1. *First Light*: piano and a low, wordless voice; dawn into a warm peak.
+2. *Signal*: a twisting arpeggio over a broken beat; high energy.
+3. *The Long Way*: piano house that builds and releases.
+4. *Truth Serum*: the peak, with a big synth hook and a playful mallet break.
+5. *Quiet Hours*: marimba over keys and choir; soothing.
+
+They take their mood from Bonobo, Bicep and The Blaze, but they're original:
+- Every sound was generated with code, with new melodies and chords.
+- There are no samples or recordings.
+- The "choir" and "voice" are synthesised vowel sounds, with no words and no real singers.
+
+No one is owed royalties, and no licence is needed to play them.
+
+None of those artists are credited, and the tracks must not be described as "in the style of" or "for fans of" them anywhere on the site.
 
 Music made by a computer may not be protected by copyright, so others could reuse these tracks. Commission a producer if the studio needs to own its music outright.
 
-The code that made them is in `tools/on-rotation/` (not part of the website), so the tracks can be made again or changed.
+The code that made them is in `tools/on-rotation/` (not part of the website): `songs2.py` is the current version, `songs.py` the first. Any track can be changed and made again in a couple of minutes.

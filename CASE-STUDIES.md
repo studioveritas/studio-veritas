@@ -96,6 +96,49 @@ Or prepare them with one command: `npm run case-study-images -- ketel-one --imag
 
 Tiles appear in the order of `WORK`, in three columns (two on tablets, one on phones), and rise in as they scroll into view. In each run of nine, the 1st and 3rd tiles are square and the rest are 4:5; add `tile: 'square'` or `tile: 'portrait'` to an entry to choose. Nine tiles load first; LOAD MORE adds the next nine. The logo ticker under the grid uses the client logos in `components/clients-data.js`.
 
+## Films
+
+A case study can carry short films. They show in three places:
+
+- **First screen:** a *Watch the films* button under Client / Discipline (*Watch the film* when there is only one).
+- **After Response:** a *The Films* pop-out with one card per film: poster, number, title and running time. If there's no Response section, it sits before The Results.
+- **The player:** clicking either one opens the pop-out player over the darkened page. It's a black module in the site's pop-out style, with:
+  - its own controls: play, scrubber in the accent colour, time, volume, captions, full screen
+  - the case study's films listed underneath
+  - *Up next* with an 8-second countdown at the end of each film
+  - *Resumed at 4:12 · Start over* if a visitor comes back to a film they left part-way through
+
+  Escape, the X or a click outside closes it.
+
+List them inside `caseStudy`:
+
+```js
+films: [
+  {
+    title: 'The Climb',                              // required
+    src: 'https://…/the-climb.m3u8',                 // required (or embed, below)
+    poster: '/work/canyon/film-1.jpg',               // 16:9 still, about 1280 × 720
+    duration: '9:42',                                // shown on the card and in the list
+    captions: '/work/canyon/film-1.vtt',             // optional WebVTT captions
+    description: 'Fabio Wibmer on the Lake Garda trails', // optional line under the card
+  },
+],
+```
+
+**Where the films live:** not in this repository. GitHub refuses any file over 100 MB, and an 8–10 minute film in HD is several hundred MB. Host them with a video service and paste the link into `src`:
+
+- **Mux or Cloudflare Stream (recommended):** upload the master file and copy the HLS playback URL (it ends in `.m3u8`). The service makes the sizes for each screen and connection, so a 10-minute film starts quickly on a phone.
+- **A plain MP4 on a storage service** (Vercel Blob, S3, R2) also works. Export at 1080p H.264, about 6–8 Mbps, with *fast start* ticked.
+- **Vimeo or YouTube:** use `embed: 'https://player.vimeo.com/video/123456789'` instead of `src`. It plays in the same pop-out but with that service's own controls.
+
+Posters and captions are small and can live in `public/work/<slug>/` with the photos.
+
+**Client-only case studies:** films on a video service aren't behind the client login. Their links are unlisted, but anyone given the link can watch. If a film must stay private, use the service's signed playback links. Ask for help setting that up.
+
+**Keys in the player:** Space or K play and pause. ← and → skip 5 seconds, J and L skip 10. ↑ and ↓ change the volume. M mutes, F goes full screen, C turns captions on and off. Shift+N and Shift+P move to the next or previous film, and 0–9 jump through the film.
+
+**Test page:** `/labs/films` shows the Canyon case study with three short test films. It isn't linked or indexed. Delete `app/labs/` and `public/labs/` once real films are live.
+
 ## Fine-tuning
 
 Add any of these inside `caseStudy`:

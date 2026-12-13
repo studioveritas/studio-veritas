@@ -20,6 +20,9 @@
 //   accent                    colour of the headings (falls back to Veritas blue)
 //   positioning               optional line shown in its own pop-out after Truth
 //   resultStat                optional { value, label } headline figure in The Results
+//   films                     optional short films: a "The Films" pop-out after Response, a
+//                             "Watch the films" button on the first screen, and the pop-out
+//                             player (components/film-player.jsx)
 // The full copy is always in the page for screen readers and search engines.
 
 import { useEffect, useRef, useState, useCallback } from 'react'
@@ -28,6 +31,7 @@ import { paragraphs } from './typed-sections'
 import { zoomArrivalScript, clearZoomArrival, clearZoomOverlays, crossfadeToCaseStudy, markZoomBack, HERO_SHADE, SCROLLED_SHADE } from './case-zoom'
 import { useSwipeNav } from './use-swipe-nav'
 import { usePullToClose } from './use-pull-to-close'
+import { FilmsBlock, FILMS_BLOCK_CSS, useFilms } from './film-player'
 
 const MONO = "'IBM Plex Mono', monospace"
 const DISPLAY = "'Chakra Petch', sans-serif"
@@ -192,6 +196,8 @@ export function CaseStudy({ work, prev, next, home = '/work' }) {
   const [ready, setReady] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [zoom, setZoom] = useState(null)
+  const films = (cs?.films || []).filter((f) => f && (f.src || f.embed) && f.title)
+  const { play: playFilm, player: filmPlayer } = useFilms(films)
 
   const articleRef = useRef(null)
   useSwipeNav(articleRef, { prev, next })
@@ -261,17 +267,20 @@ export function CaseStudy({ work, prev, next, home = '/work' }) {
   const discipline = (work.tags || []).join(' · ')
 
   // Running order: sections alternate left/right; the positioning line follows
-  // Truth; the first image follows the first section; the others sit as a pair
-  // before The Results.
+  // Truth; the first image follows the first section; the films follow Response;
+  // the other images sit as a pair before The Results.
   const blocks = []
   let side = 0
+  let filmsPlaced = false
   body.forEach((s, i) => {
     blocks.push({ type: 'pop', key: s.heading, s, side: side++ % 2 ? 'right' : 'left' })
     if (/^truth$/i.test(s.heading) && cs.positioning) {
       blocks.push({ type: 'pop', key: 'positioning', s: { heading: 'The Big Idea', body: cs.positioning }, side: side++ % 2 ? 'right' : 'left' })
     }
     if (i === 0 && images[0]) blocks.push({ type: 'fig', key: 'fig0', im: images[0] })
+    if (/^response$/i.test(s.heading) && films.length) { blocks.push({ type: 'films', key: 'films' }); filmsPlaced = true }
   })
+  if (films.length && !filmsPlaced) blocks.push({ type: 'films', key: 'films' })
   if (images.length > 1) blocks.push({ type: 'pair', key: 'pair', ims: images.slice(1) })
   if (results) blocks.push({ type: 'results', key: 'results', s: results })
 
@@ -417,6 +426,8 @@ export function CaseStudy({ work, prev, next, home = '/work' }) {
         .sv-cx-zoom button { position: absolute; top: 16px; right: 18px; padding: 8px; background: none; border: 0; color: #fff; font-size: 20px; line-height: 1; }
         .sv-cx-zoom button:hover, .sv-cx-zoom button:focus-visible { color: ${SV_BLUE}; outline: none; }
 
+        ${films.length ? FILMS_BLOCK_CSS : ''}
+
         @media (min-width: 768px) {
           .sv-cx-close { right: max(40px, env(safe-area-inset-right)); }
           .sv-cx-arrow-prev { left: max(14px, env(safe-area-inset-left)); }
@@ -430,6 +441,7 @@ export function CaseStudy({ work, prev, next, home = '/work' }) {
           /* on phones the X joins the arrows at the foot, clear of the nav and Ask Veritas */
           .sv-cx-close { top: auto; right: auto; left: 50%; transform: translateX(-50%); bottom: max(76px, calc(env(safe-area-inset-bottom) + 60px)); }
           .sv-cx-hero { padding-bottom: 120px; }
+          .sv-cx-hero:has(.sv-fb-watch) { padding-bottom: 150px; }
         }
         @media (prefers-reduced-motion: reduce) {
           .sv-cx-stage img, .sv-cx-cue i, .sv-cx-caret::after { animation: none; }
@@ -459,12 +471,22 @@ export function CaseStudy({ work, prev, next, home = '/work' }) {
               {cs.positioning && <div><dt>Platform</dt><dd>{cs.positioning.replace(/[“”"]/g, '')}</dd></div>}
               {discipline && <div><dt>Discipline</dt><dd>{discipline}</dd></div>}
             </dl>
+            {films.length > 0 && (
+              <div className="sv-cx-rv d5">
+                <button type="button" className="sv-fb-watch" onClick={(e) => playFilm(0, e.currentTarget)}>
+                  <svg width="11" height="14" viewBox="0 0 16 20" aria-hidden="true"><polygon points="1,1.5 1,18.5 14.5,10" fill="currentColor" /></svg>
+                  {films.length > 1 ? 'Watch the films' : 'Watch the film'}
+                  {films.length > 1 && <small>{films.length}</small>}
+                </button>
+              </div>
+            )}
             <div className="sv-cx-cue" aria-hidden="true">Scroll<i /></div>
           </header>
 
           <div className="sv-cx-body">
             {blocks.map((b) => {
               if (b.type === 'pop') return <Popout key={b.key} heading={b.s.heading} body={b.s.body} list={b.s.list} side={b.side} />
+              if (b.type === 'films') return <FilmsBlock key={b.key} films={films} onPlay={playFilm} />
               if (b.type === 'fig') return <Figure key={b.key} im={b.im} onOpen={setZoom} />
               if (b.type === 'pair')
                 return (
@@ -503,6 +525,7 @@ export function CaseStudy({ work, prev, next, home = '/work' }) {
             <button type="button" onClick={() => setZoom(null)} aria-label="Close image" autoFocus>✕</button>
           </div>
         )}
+        {filmPlayer(accent)}
       </article>
     </SiteShell>
   )

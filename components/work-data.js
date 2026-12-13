@@ -573,6 +573,46 @@ const ALL = [
     },
   },
   // Coming soon: tiles only, no case study yet (add a caseStudy block to publish).
+  {
+    slug: "barilla-innovation",
+    private: true,
+    name: "BARILLA",
+    client: "Barilla",
+    subheading: "Raising the bar on innovation",
+    img: "/work/barilla-innovation/tile.jpg",
+    portrait: "/work/barilla-innovation/portrait.jpg",
+    tags: ["Brand", "Innovation"],
+    caseStudy: {
+      title: "BARILLA",
+      subheading: "Reimagining Every Bite",
+      intro: "Giving a 149-year-old food pioneer a story worth innovating for, and a strategy to make it real.",
+      hero: "/work/barilla-innovation/hero.jpg",
+      accent: "#8C7BFF",
+      positioning: "“Reimagining Every Bite”",
+      images: [
+        { src: "/work/barilla-innovation/image-1.jpg", alt: "Cover of The Barilla Approach to Innovation: Reimagining Every Bite" },
+        { src: "/work/barilla-innovation/image-2.jpg", alt: "Pioneering the future of food: possibility, progress, growth and purpose" },
+        { src: "/work/barilla-innovation/image-3.jpg", alt: "Innovation and the Blue Moon strategy: Fix & Take-off, Accelerate, Diversify" },
+      ],
+      resultStat: { value: "1 language", label: "for how the whole of Barilla thinks about, talks about and delivers innovation." },
+      askPrompts: ["What was the truth behind Barilla?", "What does Reimagining Every Bite mean?"],
+      sections: [
+        { heading: "Problem", body: "Barilla set itself a north-star goal: double the profitability of the business within ten years, and be recognised as a top-tier FMCG innovator. It had the talent, the science and the data to get there. What it didn’t have was a shared reason to. Innovation strategy arrived in waves, every few years, then faded as day-to-day pressure took over. The corporate ambition answered shareholders but didn’t move the people who had to deliver it. And Barilla’s greatest strengths had started to cast shadows: quality had become perfection over progress, process rigour had become rigidity, curiosity had become exploration without focus, and a love of Italian food had become a culinary bubble." },
+        { heading: "Truth", body: "Barilla didn’t need a new strategy. It needed a story. Its people knew how to innovate; they had lost sight of why it should matter to them, and to the people they feed. The way forward wasn’t more process. It was new behaviours and new messages: reconnecting innovation to the joy of food in people’s everyday lives, the emotional engine behind Barilla’s most iconic launches." },
+        { heading: "Response", body: "We worked in three stages, from diagnosis to rallying cry:", list: [
+          "An Innovation Fitness Assessment: interviews with senior leaders across growth, R&D, insight, categories and markets, scored against twelve dimensions of strategy, creativity, culture and structure, to find the strengths to build on and the barriers to remove.",
+          "A vision and narrative: Reimagining Every Bite. Reimagine asks people to think bigger, Every claims a place in everyday life, and Bite brings it back to the simple, sensory joy of food. One line that a scientist, a marketer and a category president could all own.",
+          "Three principles to live it: Put People First, Win As One Team and Redefine What’s Possible, each with clear behaviours, a from–to shift and challenge questions that teams ask of every project.",
+          "An Innovation Blueprint that ties the story to the strategy: the shift from ingredients to meal solutions, from breakfast to snacking and from single-channel to multi-channel, mapped across the Blue Moon roadmap of Fix & Take-off, Accelerate and Diversify.",
+        ] },
+        { heading: "The results", list: [
+          "Launched in May 2026 as The Barilla Approach to Innovation: one vision, one set of principles and one language for innovation across the business.",
+          "Turned the story into action, with initiatives under each principle: a global consumer closeness programme, a discovery phase for every innovation, an innovation champions network, and guardrails for each brand and category.",
+          "Led directly to the next brief: designing Barilla’s consumer closeness programme, to make curiosity and empathy for consumers an everyday capability.",
+        ] },
+      ],
+    },
+  },
   { slug: "subway-dolicious-studios", name: "SUBWAY", client: "Subway", subheading: "DÖLICIOUS STUDIOS", img: "/work/subway-dolicious-studios/tile.jpg", portrait: "/work/subway-dolicious-studios/portrait.jpg", tags: ["Comms"] },
   { slug: "adidas-clima", name: "ADIDAS", client: "adidas", subheading: "Clima Platform", img: "/work/adidas-clima/tile.jpg", portrait: "/work/adidas-clima/portrait.jpg", tags: ["Brand", "Comms"] },
 ]

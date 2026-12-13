@@ -573,6 +573,48 @@ const ALL = [
     },
   },
   // Coming soon: tiles only, no case study yet (add a caseStudy block to publish).
+  {
+    slug: "barilla-rise",
+    private: true,
+    name: "BARILLA",
+    client: "Barilla",
+    subheading: "Barilla RISE",
+    img: "/work/barilla-rise/tile.jpg",
+    portrait: "/work/barilla-rise/portrait.jpg",
+    tags: ["Brand", "Comms", "Innovation"],
+    caseStudy: {
+      title: "BARILLA RISE",
+      subheading: "Everything great rises",
+      intro: "A creative concept to launch Barilla’s new Marketing Leadership Programme to 230 marketers in 23 countries.",
+      hero: "/work/barilla-rise/hero.jpg",
+      accent: "#FCA17C",
+      positioning: "“Everything great rises. This is our time. Ora tocca a noi.”",
+      images: [
+        { src: "/work/barilla-rise/image-1.jpg", alt: "Barilla RISE programme key visual: Everything great rises" },
+        { src: "/work/barilla-rise/image-2.jpg", alt: "The RISE microsite prototype on laptop and phone" },
+        { src: "/work/barilla-rise/image-3.jpg", alt: "Barilla RISE T-shirts in navy and cream" },
+      ],
+      resultStat: { value: "230 · 23 · 1", label: "marketers, countries and one Blue Moon, in one story." },
+      askPrompts: ["What was the truth behind Barilla RISE?", "How does Barilla RISE work?"],
+      sections: [
+        { heading: "Problem", body: "Barilla asked for a creative concept to launch its new Marketing Leadership Programme: 230 marketers in 23 countries, every level from contributors to leaders, rolling out from spring 2027, connected to Blue Moon without copying it. In their words: “We want an idea that makes the Marketing community want to be part of it.” Underneath the brief sat a bigger problem. Blue Moon told marketers where Barilla is going. The new organisation told them who they report to. Nothing yet made them feel it enough to believe in it. And most leadership training is attended but very little of it is used, while anything new has to earn its place in a full diary." },
+        { heading: "Truth", body: "We started with what marketers already know to be true, looking for four truths in their food, their world, their market and their company. The one that mattered most: every generation has taken Barilla higher, from a small bread and pasta shop in Parma, and Blue Moon is how this generation will be judged. As Pietro Barilla put it: “Everything is done for the future. Forge ahead with courage.” The best way to honour Barilla’s past is to rise beyond it." },
+        { heading: "Response", body: "Barilla RISE is the leadership programme for Marketing: a springboard for every marketer to grow, perform at their best and lift each other towards Blue Moon and beyond.", list: [
+          "One word, three meanings. The moon rises: the ambition of Blue Moon and beyond. The dough rises: Barilla’s craft, its lievito madre and the kitchens where ideas are tested. People rise: leadership at every level. Not a ladder but a lift.",
+          "Not a course but a springboard. Short Workouts and Skill Sprints that fit a full diary, one real challenge to try back at work after every session, and Lift the Floor peer groups who hold you to it.",
+          "One platform, three ways to rise: Rise within for individual contributors, Rise together for people managers and Rise beyond for senior leaders, shared by all through the Leadership Launch, Lift the Floor and Raise the Ceiling on 20 May 2027.",
+          "A creative world: the key visual and logo family, twelve engagement icons, a teaser film, the launch email, an intranet article and content series, Teams backdrops and screensavers, a presentation template, and merch you earn rather than receive.",
+          "A launch rhythm that rises like the moon, in five phases from first light to a global Raise the Ceiling night under a real blue moon.",
+        ] },
+        { heading: "The microsite", body: "To show the idea working, we built a RISE microsite prototype that showcases the platform and the creative executions, for Barilla colleagues to explore with their Barilla email. When live, it would sit on the Barilla intranet rather than as a standalone site. Visitors watch the teaser, find their journey, take the rising sign quiz, add their light to a shared night sky and play their Recap." },
+        { heading: "The results", list: [
+          "Delivered to Barilla in December 2026: the strategy, the Barilla RISE platform and tagline, the creative world, a teaser film, a working microsite prototype and three ways to bring it to life.",
+          "Turned a leadership programme into something the whole Marketing community can see, wear, share and want to be part of, connected to Blue Moon without copying it.",
+          "Built to scale: one simple device, a moon and a word, that works from a T-shirt to a slide and can carry new groups year after year.",
+        ] },
+      ],
+    },
+  },
   { slug: "subway-dolicious-studios", name: "SUBWAY", client: "Subway", subheading: "DÖLICIOUS STUDIOS", img: "/work/subway-dolicious-studios/tile.jpg", portrait: "/work/subway-dolicious-studios/portrait.jpg", tags: ["Comms"] },
   { slug: "adidas-clima", name: "ADIDAS", client: "adidas", subheading: "Clima Platform", img: "/work/adidas-clima/tile.jpg", portrait: "/work/adidas-clima/portrait.jpg", tags: ["Brand", "Comms"] },
 ]

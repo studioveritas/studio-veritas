@@ -22,6 +22,8 @@ import { PROCESS_ICON_SRC, ICON_SRC_BLACK } from './media'
 import { login } from '@/app/clients/actions'
 import { Arcade } from './site-index-arcade'
 import { OnRotation } from './on-rotation'
+import { Merch } from './site-index-merch'
+import { MERCH } from './merch-data'
 import './site-index.css'
 
 const SECS = [
@@ -285,7 +287,9 @@ function Overlay({ open, onClose, onStep, from }) {
 /* ───────────── the page ───────────── */
 export function SiteIndex({ items, tags, cases, services, clients, news, privateCount, rotation = null }) {
   // §10 On rotation shows only while the player is switched on (components/on-rotation-data.js)
-  const secs = rotation ? [...SECS, ['on-rotation', 'On rotation']] : SECS
+  // §11 Merch (index only) shows while switched on in components/merch-data.js
+  const secs = [...SECS, ...(rotation ? [['on-rotation', 'On rotation']] : []), ...(MERCH.enabled ? [['merch', 'Merch']] : [])]
+  const noOf = (id) => secs.findIndex(([s]) => s === id) + 1
   const root = useRef(null)
   const [filters, setFilters] = useState(() => new Set())
   const [view, setView] = useState('grid')
@@ -299,7 +303,7 @@ export function SiteIndex({ items, tags, cases, services, clients, news, private
 
   const shown = items.filter((w) => !filters.size || w.tags.some((t) => filters.has(t)))
   const svcCount = services.reduce((a, s) => a + s.items.length, 0)
-  const counts = { principles: STEPS.length, services: svcCount, work: items.length, clients: clients.length, team: TEAM.length, news: news.length, 'client-login': 1, contact: 1, arcade: 3, 'on-rotation': rotation?.tracks?.length || 0 }
+  const counts = { principles: STEPS.length, services: svcCount, work: items.length, clients: clients.length, team: TEAM.length, news: news.length, 'client-login': 1, contact: 1, arcade: 3, 'on-rotation': rotation?.tracks?.length || 0, merch: MERCH.items.length }
   const heroText = HOME_COPY.join('\n\n')
 
   /* overlay routing: #work-<slug>, #news-<slug> */
@@ -617,6 +621,19 @@ export function SiteIndex({ items, tags, cases, services, clients, news, private
               <div className="svx-rule"><h3>On rotation ({rotation.tracks.length})</h3><span className="svx-k">Press play. Sound on.</span></div>
               <OnRotation variant="inline" source={rotation.source} tracks={rotation.tracks} playlist={rotation.playlist} />
               <p className="svx-fig">Fig. 11 — A record at 33⅓. Original music, made for the studio: no samples, no royalties.</p>
+            </Sheet>
+          </>
+        )}
+
+        {MERCH.enabled && (
+          <>
+            <Gap word="WEAR IT" speed="-.3" />
+
+            {/* ───── MERCH (index only: nowhere else on the site) ───── */}
+            <Sheet id="merch" no={noOf('merch')} title="Merch" sub="Only here. Not in the menu, not on any other page. Small runs, printed to order.">
+              <div className="svx-rule"><h3>Merch ({MERCH.items.length})</h3><span className="svx-k">Click an item for materials, price and sizes</span></div>
+              <Merch merch={MERCH} />
+              <p className="svx-fig">Fig. 12 — The eye, off the screen and on the back.</p>
             </Sheet>
           </>
         )}

@@ -33,6 +33,8 @@ export const revalidate = 3600
 
 export default async function IndexPage() {
   const rotation = await rotationTracks()
+  // §11 Merch pre-order count: MERCH_PREORDERS in Vercel overrides the number in components/merch-data.js
+  const merchPreorders = Number.isFinite(parseInt(process.env.MERCH_PREORDERS || '', 10)) ? parseInt(process.env.MERCH_PREORDERS as string, 10) : null
   const { items, tags } = workView('public')
   const cases = CASE_STUDIES.map((w: { slug: string }) => {
     const v = caseStudyView(w.slug, 'public')
@@ -77,6 +79,7 @@ export default async function IndexPage() {
       news={news}
       privateCount={PRIVATE_SLUGS.length}
       rotation={rotation}
+      merchPreorders={merchPreorders}
     />
   )
 }

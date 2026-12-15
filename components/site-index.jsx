@@ -630,7 +630,7 @@ export function SiteIndex({ items, tags, cases, services, clients, news, private
             <Gap word="WEAR IT" speed="-.3" />
 
             {/* ───── MERCH (index only: nowhere else on the site) ───── */}
-            <Sheet id="merch" no={noOf('merch')} title="Merch" sub="Only here. Not in the menu, not on any other page. Tees, a long sleeve, a hoodie and stickers.">
+            <Sheet id="merch" no={noOf('merch')} title="Merch" sub="Only here. Not in the menu, not on any other page. Three tees, a long sleeve, a hoodie and stickers.">
               <div className="svx-rule"><h3>Merch ({MERCH.items.length})</h3><span className="svx-k">Roll over for more views. Click for details</span></div>
               <Merch merch={MERCH} />
               <p className="svx-fig">Fig. 12 — The eye, off the screen and on the back. Pre-orders ship spring 2027.</p>

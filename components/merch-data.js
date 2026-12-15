@@ -52,6 +52,20 @@ export const MERCH = {
       buyUrl: '',
     },
     {
+      id: 'tee-halftone',
+      name: 'Halftone Tee',
+      type: 'T-shirt, white',
+      price: 35,
+      colours: ['White'],
+      sizes: SIZES,
+      blurb: 'The original: the eye in halftone dots, the wordmark above it. Truth, up close.',
+      images: [
+        img('tee-halftone-white-back', 'White Studio Veritas T-shirt, back: STUDIO VERITAS. wordmark, the halftone eye-triangle and TRUTH BROUGHT TO LIFE', 'Back'),
+      ],
+      specs: TEE_SPECS,
+      buyUrl: '',
+    },
+    {
       id: 'tee-black',
       name: 'Truth Tee',
       type: 'T-shirt, black',
@@ -69,13 +83,19 @@ export const MERCH = {
     {
       id: 'tee-ls',
       name: 'Truth Long Sleeve',
-      type: 'Long sleeve T-shirt',
+      type: 'Long sleeve T-shirt, black',
       price: 45,
-      colours: ['White'],
+      colours: ['Black'],
       sizes: SIZES,
-      blurb: 'The same eye, the same truth, with the sleeves down. For Amsterdam in October.',
-      images: [],
-      specs: [['Details', 'Fabric and construction to follow']],
+      blurb: 'The halftone eye in white on black, with the sleeves down. For Amsterdam in October.',
+      images: [
+        img('longsleeve-black-back', 'Black Studio Veritas long sleeve T-shirt, back: the halftone eye-triangle and TRUTH BROUGHT TO LIFE in white', 'Back'),
+      ],
+      specs: [
+        ['Fit', 'Relaxed'],
+        ['Fabric', 'Heavy weight, 7.1 oz, 16-singles, 100% carded cotton'],
+        ['Construction', 'Dropped shoulders, side neck ribbing with twin stitching, cuffed sleeves, side seamed, shoulder to shoulder tape, double needle hems, garment dyed, preshrunk to minimise shrinkage'],
+      ],
       buyUrl: '',
     },
     {

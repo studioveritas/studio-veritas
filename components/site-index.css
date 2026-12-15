@@ -320,6 +320,14 @@ html.sv-night .svx-cab { border-color: #555; }
 /* §11 merch (index only): tiles + detail pop-out (portal) */
 .svx-mg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px) clamp(12px, 1.6vw, 20px); }
 .svx-mav { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-family: var(--x-disp); font-size: clamp(17px, 1.8vw, 22px); font-weight: 600; }
+.svx-mst { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--x-line); border-radius: 10px; margin: 0 0 22px; }
+.svx-mst div { padding: 14px 18px; border-right: 1px solid var(--x-line); }
+.svx-mst div:last-child { border-right: 0; }
+.svx-mst b { display: block; font-family: var(--x-disp); font-size: clamp(22px, 2.4vw, 32px); font-weight: 600; line-height: 1.05; }
+.svx-mst span { font-size: 11.5px; color: var(--x-ink2); }
+.svx-mst div:first-child b { color: var(--x-blue); }
+@media (max-width: 600px) { .svx-mst { grid-template-columns: 1fr; } .svx-mst div { border-right: 0; border-bottom: 1px solid var(--x-line); } .svx-mst div:last-child { border-bottom: 0; } }
+.svx-mav i.off, .svx-mx-av i.off { background: #999; animation: none; }
 .svx-mav i, .svx-mx-av i { width: 8px; height: 8px; border-radius: 50%; background: var(--x-blue, #5683DD); flex: none; animation: svx-mx-pulse 2s ease-in-out infinite; }
 @keyframes svx-mx-pulse { 50% { opacity: .35; } }
 .svx .svx-mt { display: flex; flex-direction: column; gap: 10px; cursor: pointer; }
@@ -333,7 +341,9 @@ html.sv-night .svx-cab { border-color: #555; }
 .svx-mt-dots i.on { background: #000; transform: scale(1.25); }
 .svx-mt-lab { position: absolute; right: 12px; top: 32px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; background: rgba(255, 255, 255, .85); color: #000; padding: 2px 6px; border-radius: 5px; opacity: 0; transition: opacity .25s; }
 .svx-mt:hover .svx-mt-lab, .svx-mt:focus-visible .svx-mt-lab { opacity: 1; }
-.svx-mt-tag { position: absolute; left: 12px; top: 12px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; background: #000; color: #fff; padding: 4px 8px; border-radius: 6px; }
+.svx-mt-tags { position: absolute; left: 12px; top: 12px; right: 40px; display: flex; flex-wrap: wrap; gap: 5px; }
+.svx-mt-tag.gift { background: var(--x-blue); }
+.svx-mt-tag { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; background: #000; color: #fff; padding: 4px 8px; border-radius: 6px; }
 .svx-mt-ov { position: absolute; left: 12px; right: 12px; bottom: 12px; background: #000; color: #fff; border-radius: 10px; padding: 11px 14px; font-size: 13px; opacity: 0; transform: translateY(10px) scale(.96); transition: transform .5s cubic-bezier(.3, 1.5, .5, 1), opacity .25s; }
 .svx-mt:hover .svx-mt-ov, .svx-mt:focus-visible .svx-mt-ov { opacity: 1; transform: none; background: var(--x-blue); }
 @media (hover: none) { .svx-mt-ov { opacity: 1; transform: none; } }
@@ -384,7 +394,11 @@ html.sv-night .svx-mph img { filter: invert(1); }
 .svx-mx-spec { margin: 6px 0 18px; border-top: 1px solid rgb(var(--sv-on-pop, 255 255 255) / .16); }
 .svx-mx-spec div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgb(var(--sv-on-pop, 255 255 255) / .16); font-size: 13.5px; line-height: 1.5; }
 .svx-mx-spec dt { opacity: .6; } .svx-mx-spec dd { margin: 0; }
-.svx-mx-av { display: flex; align-items: center; gap: 9px; margin: auto 0 10px; font-family: 'Chakra Petch', monospace; font-size: 16px; font-weight: 600; }
+.svx-mx-gift { display: flex; gap: 10px; align-items: baseline; margin: 0 0 14px; padding: 10px 12px; border: 1px dashed rgb(var(--sv-on-pop, 255 255 255) / .3); border-radius: 10px; font-size: 13px; line-height: 1.5; }
+.svx-mx-gift span { color: #5683DD; font-weight: 600; font-size: 16px; line-height: 1; }
+.svx-mx-cl { margin: 0 0 12px; font-size: 12.5px; opacity: .8; }
+.svx-mx-cl b { color: #5683DD; font-weight: 600; }
+.svx-mx-av { display: flex; align-items: center; gap: 9px; margin: auto 0 4px; font-family: 'Chakra Petch', monospace; font-size: 16px; font-weight: 600; }
 .svx-mx-buy { display: flex; justify-content: space-between; align-items: center; width: 100%; background: #5683DD !important; color: #fff !important; border-radius: 10px; padding: 14px 18px !important; font-weight: 500 !important; font-size: 14px !important; transition: background .2s; }
 .svx-mx-buy:hover { background: #3d6bc9 !important; }
 .svx-mx-buy span { transition: transform .25s; } .svx-mx-buy:hover span { transform: translateX(4px); }

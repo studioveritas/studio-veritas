@@ -285,7 +285,7 @@ function Overlay({ open, onClose, onStep, from }) {
 }
 
 /* ───────────── the page ───────────── */
-export function SiteIndex({ items, tags, cases, services, clients, news, privateCount, rotation = null }) {
+export function SiteIndex({ items, tags, cases, services, clients, news, privateCount, rotation = null, merchPreorders = null }) {
   // §10 On rotation shows only while the player is switched on (components/on-rotation-data.js)
   // §11 Merch (index only) shows while switched on in components/merch-data.js
   const secs = [...SECS, ...(rotation ? [['on-rotation', 'On rotation']] : []), ...(MERCH.enabled ? [['merch', 'Merch']] : [])]
@@ -632,7 +632,7 @@ export function SiteIndex({ items, tags, cases, services, clients, news, private
             {/* ───── MERCH (index only: nowhere else on the site) ───── */}
             <Sheet id="merch" no={noOf('merch')} title="Merch" sub="Only here. Not in the menu, not on any other page. Three tees, a long sleeve, a hoodie and stickers.">
               <div className="svx-rule"><h3>Merch ({MERCH.items.length})</h3><span className="svx-k">Roll over for more views. Click for details</span></div>
-              <Merch merch={MERCH} />
+              <Merch merch={merchPreorders == null ? MERCH : { ...MERCH, preorders: { ...MERCH.preorders, count: merchPreorders } }} />
               <p className="svx-fig">Fig. 12 — The eye, off the screen and on the back. Pre-orders ship spring 2027.</p>
             </Sheet>
           </>

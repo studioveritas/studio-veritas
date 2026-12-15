@@ -7,9 +7,18 @@
 // shows them all. An item with no images shows a placeholder.
 // `fit: 'contain'` shows a whole image (e.g. a wide shot) instead of filling the frame.
 //
-// BUYING: set `buyUrl` to a checkout link (a Shopify, Stripe or Lemon Squeezy payment link) and
-// the button opens it with the chosen size. Leave it empty and the button opens an email pre-order
-// to the studio with the item, colour and size filled in.
+// PRE-ORDERS: for now the button opens an email to the studio (item, colour, size filled in) and
+// the studio replies with payment details. Later, set `buyUrl` per item to a Shopify checkout link
+// and the button opens that instead, with the chosen size.
+//
+// CLOSING DATE: `preorders.closes`. After it passes, the section says pre-orders are closed and the
+// button becomes "Email the studio".
+//
+// PRE-ORDER COUNT: update `preorders.count` by hand as orders come in, or without touching code:
+// in Vercel, Settings → Environment Variables, set MERCH_PREORDERS to the number and redeploy.
+// The count stays hidden until it reaches `preorders.showFrom`, so the page never says "0".
+//
+// FREE STICKERS: every item with `kind: 'garment'` gets the sticker set free (`gift`).
 //
 // Switch the whole section off with `enabled: false`.
 
@@ -35,6 +44,16 @@ export const MERCH = {
   // the line at the top of the section and in every detail view
   availability: 'Available from spring 2027. Pre-order now.',
   note: 'Pre-orders ship from Amsterdam in spring 2027. EU and UK.',
+  preorders: {
+    closes: '2027-01-31T23:59:59+01:00', // end of 31 January 2027, Amsterdam time
+    closesLabel: '31 January 2027',
+    count: 0,
+    showFrom: 10,
+  },
+  gift: {
+    short: 'Free sticker set',
+    long: 'Free Truth Stickers set with every garment pre-order. A thank-you to early buyers.',
+  },
   items: [
     {
       id: 'tee-white',
@@ -43,6 +62,7 @@ export const MERCH = {
       price: 35,
       colours: ['White'],
       sizes: SIZES,
+      kind: 'garment',
       blurb: 'The eye on the back, the wordmark on the chest. Truth brought to life, worn.',
       images: [
         img('tee-white-back', 'White Studio Veritas T-shirt, back: the eye-triangle and TRUTH BROUGHT TO LIFE in black', 'Back'),
@@ -58,6 +78,7 @@ export const MERCH = {
       price: 35,
       colours: ['White'],
       sizes: SIZES,
+      kind: 'garment',
       blurb: 'The original: the eye in halftone dots, the wordmark above it. Truth, up close.',
       images: [
         img('tee-halftone-white-back', 'White Studio Veritas T-shirt, back: STUDIO VERITAS. wordmark, the halftone eye-triangle and TRUTH BROUGHT TO LIFE', 'Back'),
@@ -72,6 +93,7 @@ export const MERCH = {
       price: 35,
       colours: ['Black'],
       sizes: SIZES,
+      kind: 'garment',
       blurb: 'The same eye, in white on black. For the ones who see it first.',
       images: [
         img('tee-black-back', 'Black Studio Veritas T-shirt, back: the eye-triangle and TRUTH BROUGHT TO LIFE in white', 'Back'),
@@ -87,6 +109,7 @@ export const MERCH = {
       price: 45,
       colours: ['Black'],
       sizes: SIZES,
+      kind: 'garment',
       blurb: 'The halftone eye in white on black, with the sleeves down. For Amsterdam in October.',
       images: [
         img('longsleeve-black-back', 'Black Studio Veritas long sleeve T-shirt, back: the halftone eye-triangle and TRUTH BROUGHT TO LIFE in white', 'Back'),
@@ -105,6 +128,7 @@ export const MERCH = {
       price: 60,
       colours: ['Black'],
       sizes: SIZES,
+      kind: 'garment',
       blurb: 'The eye across the back, the line embroidered on the chest. Hood up, eyes open.',
       images: [
         img('hoodie-black-back', 'Black Studio Veritas hoodie, back: large white eye-triangle', 'Back'),
@@ -125,6 +149,7 @@ export const MERCH = {
       price: 15,
       colours: [],
       sizes: [],
+      kind: 'accessory',
       blurb: 'The eye and the wordmark, in mirror foil and acid yellow. Put the truth on everything.',
       images: [
         img('stickers-portrait', 'Studio Veritas stickers on black: mirror-foil and yellow eye-triangles and STUDIO VERITAS. wordmarks', 'The set'),
